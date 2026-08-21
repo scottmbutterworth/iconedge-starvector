@@ -4,7 +4,9 @@
 # Listens on $PORT (HF default 8080). Public model weights download at startup.
 FROM pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel
 
-RUN apt-get update && apt-get install -y --no-install-recommends git \
+# libcairo2: cairosvg (transitive starvector dep, imported at package load)
+# needs the system cairo lib — same fix as the upstream star-vector Dockerfile.
+RUN apt-get update && apt-get install -y --no-install-recommends git libcairo2 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
