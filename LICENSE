@@ -1,0 +1,34 @@
+Apache License 2.0 — IconEdge StarVector bridge (this directory)
+Copyright 2026 Scott Butterworth
+
+==========================================================================
+COMPONENT LICENSE NOTICE (verified 2026-08-21) — keep with any distribution
+==========================================================================
+
+1. StarVector model weights + architecture code
+   starvector/starvector-1b-im2svg (Hugging Face) + github.com/joanrod/star-vector
+   License: Apache-2.0 (repo LICENSE file verified; model card declares
+   "License: Apache 2.0". Note: the HF repo carries the license as metadata
+   only — no LICENSE file in the repo itself.)
+   Authors: ServiceNow Research / Mila / ETS (Rodriguez et al., CVPR 2025,
+   arXiv:2312.11556).
+
+2. LLM backbone weights: bigcode/starcoderbase-1b (fused into the StarVector
+   safetensors; train_LLM=true, so the gated upstream repo is never fetched)
+   License: BigCode OpenRAIL-M — permissive incl. commercial use, with a
+   responsible-use clause list (13 prohibited uses; none applicable to icon
+   generation). Notice retained here to satisfy its terms.
+
+3. Image encoder: OpenAI CLIP ViT-L/14 weights (MIT) via code adapted from
+   Salesforce LAVIS (BSD-3-Clause).
+
+4. Runtime dependencies: PyTorch (BSD-3), transformers (Apache-2.0),
+   torchvision (BSD-3), fairscale (BSD-3), omegaconf (BSD-3), FastAPI (MIT),
+   uvicorn (BSD-3), Pillow (HPND/MIT-style).
+   cairosvg (LGPL-3.0) arrives transitively via starvector's dependency list
+   but is never imported on our code path (rasterisation happens via resvg).
+   Server-side use only — no distribution — so LGPL obligations are not
+   triggered.
+
+Conclusion: commercial deployment permitted. Obligations: retain this notice
+and the upstream license texts; comply with OpenRAIL-M use restrictions.

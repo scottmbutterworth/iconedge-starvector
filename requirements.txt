@@ -1,0 +1,4 @@
+# Runtime deps for the StarVector bridge server (see Dockerfile).
+fastapi==0.115.*
+uvicorn==0.30.*
+pillow>=10
